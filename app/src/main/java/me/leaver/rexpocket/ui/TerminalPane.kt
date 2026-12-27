@@ -92,6 +92,7 @@ internal fun TerminalPane(
     voiceTyping: Boolean = false,
     /** Whether the keyboard may autocorrect terminal input. */
     autocorrect: Boolean = true,
+    strictInput: Boolean = false,
     /** Double-tap the terminal pane to show the software keyboard. */
     keyboardDoubleTap: Boolean = false,
     /** A horizontal swipe across the pane: forward means towards the next pane. */
@@ -168,7 +169,7 @@ internal fun TerminalPane(
             input.flush()
         }.apply {
             setVoiceTyping(voiceTyping)
-            setAutocorrect(autocorrect)
+            setAutocorrect(autocorrect, strictInput)
         }
     }
     // Whether the pane sits back in its history, which is when the way to the newest output is
@@ -226,7 +227,7 @@ internal fun TerminalPane(
             modifier = Modifier.fillMaxSize(),
             update = {
                 it.setVoiceTyping(voiceTyping)
-                it.setAutocorrect(autocorrect)
+                it.setAutocorrect(autocorrect, strictInput)
             },
         )
         AndroidView(

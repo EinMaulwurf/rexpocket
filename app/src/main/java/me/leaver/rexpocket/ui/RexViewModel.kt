@@ -321,6 +321,7 @@ class RexViewModel(app: Application) : AndroidViewModel(app) {
     val keyBar = MutableStateFlow(store.keyBarAlways())
     val voiceTyping = MutableStateFlow(store.voiceTyping())
     val autocorrect = MutableStateFlow(store.autocorrect())
+    val strictInput = MutableStateFlow(store.strictInput())
     val keyBarShift = MutableStateFlow(store.keyBarShift())
     val keyBarAlt = MutableStateFlow(store.keyBarAlt())
     val keyBarCtrlC = MutableStateFlow(store.keyBarCtrlC())
@@ -412,6 +413,11 @@ class RexViewModel(app: Application) : AndroidViewModel(app) {
     fun setAutocorrect(on: Boolean) {
         store.setAutocorrect(on)
         autocorrect.value = on
+    }
+
+    fun setStrictInput(on: Boolean) {
+        store.setStrictInput(on)
+        strictInput.value = on
     }
 
     fun setKeyBarShift(on: Boolean) {

@@ -132,6 +132,29 @@ class TerminalImeTest {
         assertEquals(0, inputType() and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
     }
 
+    @Test
+    fun strictInputOnlyAppliesWithAutocorrectOffAndSurvivesModifiers() = onMain {
+        fun info() = EditorInfo().also { keyboard.onCreateInputConnection(it) }
+        keyboard.setAutocorrect(false, strict = true)
+        val strict = info()
+        assertEquals(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, strict.inputType and InputType.TYPE_MASK_VARIATION)
+        assertTrue(strict.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0)
+        assertEquals(0, strict.inputType and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT)
+        assertTrue(strict.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0)
+        keyboard.setKeyModifiers(true)
+        assertEquals(strict.inputType, info().inputType)
+        keyboard.setKeyModifiers(false)
+        assertEquals(strict.inputType, info().inputType)
+
+        connect().commitText("git ", 1)
+        assertEquals("git ", sent.toString())
+        keyboard.setAutocorrect(false, strict = false)
+        assertEquals(0, info().inputType and InputType.TYPE_MASK_VARIATION)
+        keyboard.setAutocorrect(true, strict = true)
+        assertEquals(0, info().inputType and InputType.TYPE_MASK_VARIATION)
+        assertTrue(info().inputType and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT != 0)
+    }
+
     /** The Zhuyin flow: bopomofo composes, the chosen Han characters are committed and only they are sent. */
     @Test
     fun composingStaysOutOfThePaneAndTheCommittedHanIsSent() {

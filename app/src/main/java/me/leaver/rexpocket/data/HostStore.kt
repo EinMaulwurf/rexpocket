@@ -259,9 +259,14 @@ class HostStore(context: Context) {
     }
 
     fun autocorrect(): Boolean = prefs.getBoolean(KEY_AUTOCORRECT, true)
+    fun strictInput(): Boolean = prefs.getBoolean(KEY_STRICT_INPUT, false)
 
     fun setAutocorrect(on: Boolean) {
         prefs.edit().putBoolean(KEY_AUTOCORRECT, on).apply()
+    }
+
+    fun setStrictInput(on: Boolean) {
+        prefs.edit().putBoolean(KEY_STRICT_INPUT, on).apply()
     }
 
     fun keyBarShift(): Boolean = prefs.getBoolean(KEY_KEY_BAR_SHIFT, false)
@@ -360,6 +365,7 @@ class HostStore(context: Context) {
         private const val KEY_KEY_BAR = "key_bar_always"
         private const val KEY_VOICE_TYPING = "voice_typing"
         private const val KEY_AUTOCORRECT = "autocorrect"
+        private const val KEY_STRICT_INPUT = "strict_input"
         private const val KEY_KEY_BAR_SHIFT = "keybar_shift"
         private const val KEY_KEY_BAR_ALT = "keybar_alt"
         private const val KEY_KEY_BAR_CTRL_C = "keybar_ctrl_c"

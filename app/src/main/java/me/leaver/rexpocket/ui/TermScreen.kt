@@ -208,6 +208,7 @@ internal fun TermScreen(
     keyBarWithKeyboard: Boolean = false,
     voiceTyping: Boolean = false,
     autocorrect: Boolean = true,
+    strictInput: Boolean = false,
     keyboardDoubleTap: Boolean = false,
     keyBarShift: Boolean = false,
     keyBarAlt: Boolean = false,
@@ -423,6 +424,7 @@ internal fun TermScreen(
                         hardwareKeyboard = hardwareKeys,
                         voiceTyping = voiceTyping,
                         autocorrect = autocorrect,
+                        strictInput = strictInput,
                         keyboardDoubleTap = keyboardDoubleTap,
                         freezeGrid = freezeGrid,
                         // A horizontal swipe on the pane moves to the pane beside it, as the dots

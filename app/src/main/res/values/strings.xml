@@ -356,6 +356,8 @@
     <string name="voice_typing_note">Allow Gboard to offer its microphone. Your keyboard may learn from terminal input, including secrets.</string>
     <string name="autocorrect">Autocorrect</string>
     <string name="autocorrect_note">Ask the keyboard to autocorrect terminal input. Turn off to disable suggestions and automatic corrections while typing commands.</string>
+    <string name="strict_input">Strict input (Gboard)</string>
+    <string name="strict_input_note">Try this if your keyboard still changes commands. It uses visible password mode for terminal input, which may limit voice typing and non-Latin keyboards.</string>
     <string name="key_more">More keys</string>
     <string name="key_more_short">Fn</string>
     <string name="key_home">Home</string>

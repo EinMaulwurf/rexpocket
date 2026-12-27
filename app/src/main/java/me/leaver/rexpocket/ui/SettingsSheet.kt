@@ -91,7 +91,9 @@ internal fun SettingsSheet(
     voiceTyping: Boolean,
     onVoiceTyping: (Boolean) -> Unit,
     autocorrect: Boolean,
+    strictInput: Boolean,
     onAutocorrect: (Boolean) -> Unit,
+    onStrictInput: (Boolean) -> Unit,
     keyboardDoubleTap: Boolean,
     onKeyboardDoubleTap: (Boolean) -> Unit,
     keyBarShift: Boolean,
@@ -554,6 +556,23 @@ internal fun SettingsSheet(
                         fontSize = TextStyles.label,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
+                    if (!autocorrect) {
+                        Group {
+                            SheetItem(
+                                label = stringResource(R.string.strict_input),
+                                icon = R.drawable.ic_keyboard,
+                                detail = stringResource(if (strictInput) R.string.filter_on else R.string.filter_off),
+                                keepOpen = true,
+                                onClick = { onStrictInput(!strictInput) },
+                            )
+                        }
+                        Text(
+                            stringResource(R.string.strict_input_note),
+                            color = Colors.muted,
+                            fontSize = TextStyles.label,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        )
+                    }
                     Group {
                         SheetItem(
                             label = stringResource(R.string.keybar_title),
@@ -789,7 +808,7 @@ private val ClipboardReadPolicy.label: Int
     }
 
 private val VOICE_TYPING_KEYWORDS = listOf("gboard", "voice", "mic", "microphone", "dictation")
-private val AUTOCORRECT_KEYWORDS = listOf("autocorrect", "auto", "correct", "correction", "suggest", "suggestions", "keyboard")
+private val AUTOCORRECT_KEYWORDS = listOf("autocorrect", "auto", "correct", "correction", "suggest", "suggestions", "keyboard", "gboard", "strict")
 private val SEARCH_WHITESPACE = Regex("\\s+")
 
 internal fun matchesVoiceTypingSearch(query: String, label: String): Boolean =

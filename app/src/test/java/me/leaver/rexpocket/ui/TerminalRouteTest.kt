@@ -198,6 +198,8 @@ class TerminalRouteTest {
 
     @Test
     fun `autocorrect search matches explicit keywords without single-letter false positives`() {
+        assertTrue(matchesAutocorrectSearch("gboard", "Autocorrect"))
+        assertTrue(matchesAutocorrectSearch("strict", "Autocorrect"))
         assertTrue(matchesAutocorrectSearch("auto", "Autocorrect"))
         assertTrue(matchesAutocorrectSearch("autocorrect", "自动纠错"))
         assertTrue(matchesAutocorrectSearch("suggest", "自动纠错"))

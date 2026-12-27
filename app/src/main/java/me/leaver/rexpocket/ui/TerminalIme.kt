@@ -44,6 +44,7 @@ internal class TerminalImeView(context: Context, private val flushInput: ((Strin
     private var committedInBatch: String? = null
     private var editor: InputConnection? = null
     private var autocorrectEnabled = true
+    private var strictInput = false
     private var keyModifiersActive = false
 
     init {
@@ -76,8 +77,9 @@ internal class TerminalImeView(context: Context, private val flushInput: ((Strin
     }
 
     /** Whether the keyboard may autocorrect terminal input. */
-    fun setAutocorrect(enabled: Boolean) {
-        if (autocorrectEnabled == enabled) return
+    fun setAutocorrect(enabled: Boolean, strict: Boolean = false) {
+        if (autocorrectEnabled == enabled && strictInput == strict) return
+        strictInput = strict
         autocorrectEnabled = enabled
         updateInputType()
     }
@@ -90,8 +92,13 @@ internal class TerminalImeView(context: Context, private val flushInput: ((Strin
         updateInputType()
     }
 
-    private fun desiredInputType(): Int =
-        if (keyModifiersActive || !autocorrectEnabled) KEY_INPUT else TEXT_INPUT
+    private fun desiredInputType(): Int = when {
+        // Gboard can ignore NO_SUGGESTIONS on ordinary text. Keep this opt-in because
+        // visible-password fields can restrict composing keyboards and dictation.
+        !autocorrectEnabled && strictInput -> KEY_INPUT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        keyModifiersActive || !autocorrectEnabled -> KEY_INPUT
+        else -> TEXT_INPUT
+    }
 
     private fun updateInputType() {
         val type = desiredInputType()
